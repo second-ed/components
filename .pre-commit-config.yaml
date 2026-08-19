@@ -1,0 +1,37 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-toml
+      - id: check-yaml
+      - id: pretty-format-json
+        args: ['--autofix', '--no-sort-keys']
+        types: [json]
+  - repo: https://github.com/bnjbvr/cargo-machete
+    rev: v0.9.1
+    hooks:
+      - id: cargo-machete
+  - repo: local
+    hooks:
+      - id: build
+        name: build
+        entry: cargo build --verbose
+        language: rust
+        pass_filenames: false
+      - id: fmt
+        name: fmt
+        entry: cargo fmt --all -- --check
+        language: rust
+        pass_filenames: false
+      - id: test
+        name: test
+        entry: cargo test
+        language: rust
+        pass_filenames: false
+      - id: clippy
+        name: clippy
+        entry: cargo clippy
+        language: rust
+        pass_filenames: false
